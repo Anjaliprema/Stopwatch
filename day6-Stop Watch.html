@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        button{
+            color: blue;
+            background-color: greenyellow;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            border-color: rgb(173, 255, 47);
+        }
+        #container{
+            width: 500px;
+            height: 500px;
+            display: flex;
+            margin-left: 350px;
+            margin-top: 50px;
+            background-color: black;
+            flex-direction: column;
+            border-radius: 50%;
+        }
+        .row-1{
+            color: #000000;     
+            margin-left: 70px;
+            margin-top: 120px;
+        }
+        
+    </style>
+</head>
+<body>
+    <div id="container">
+    <div class="row-1">
+    <h1 style="margin-top: 10px; margin-left: 95px;" id="sum">0</h1>
+    <div class="row-2">
+    <!-- <button onclick="console.log('clicked')">click me</button>
+    <button onclick="alert('clicked')">click</button>
+    <button onclick="print()">click fun</button> -->
+    <button  id="s1" onclick="start()">Start</button>
+    <button id="s2" onclick="pause()">Pause</button>
+    <button id="s3" onclick="reset()">Reset</button>
+    <button id="s4" onclick="restart()">Restart</button>
+
+</div>
+</div>
+    <h2 style= " font-size: 40px; color: white; margin-left: 120px;" id="sem">0</h2></div><br>
+
+<script>
+
+const data=document.getElementById("sum")
+const data1=document.getElementById("sem")
+data1.innerHTML="Stop Watch"
+const s11=document.getElementById("s1")
+const s22=document.getElementById("s2")
+const s33=document.getElementById("s3")
+    // function print(){
+    //     setTimeout(()=>{
+    //          console.log("hello");
+    //     },2000);
+    // }
+var a;
+let count=1;
+function start(){
+ a= setInterval(()=>{
+    console.log(count);
+    count++;
+    data.innerHTML=count
+    data.style="color:white"
+    s11.style="background-color:white"
+},1000);
+}
+function pause(){
+    setTimeout(()=>{
+        clearInterval(a);
+        console.log("Stopped");
+    },500);
+    s22.style="background-color:white"
+}
+function reset(){
+    count=0;
+    data.innerHTML=count
+    s33.style="background-color:white"
+
+}
+function restart(){
+    start();
+    s4.style="background-color:white"
+}
+
+
+
+</script>
+</body>
+</html>

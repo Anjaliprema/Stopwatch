@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stopwatch</title>
+  <style>
+    body {
+      background: #1e1e1e;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    #container {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle at center, #333 0%, #111 100%);
+      border-radius: 50%;
+      box-shadow: 0 0 30px rgba(0,0,0,0.8);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    #sum {
+      font-size: 2.5rem;
+      color: #00ffea;
+      letter-spacing: 2px;
+      margin: 0;
+    }
+
+    .buttons {
+      position: absolute;
+      bottom: 20px;
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+        margin-bottom: 100px;
+      background: #00ffea;
+      color: #111;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #00cbb7;
+    }
+
+    h2 {
+      position: absolute;
+      top: 60px;
+      color: #fff;
+      font-size: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <h2>Stopwatch</h2>
+    <h1 id="sum">00:00:00</h1>
+    <div class="buttons">
+      <button id="s1" onclick="start()">▶</button>
+      <button id="s2" onclick="pause()">⏸</button>
+      <button id="s3" onclick="reset()">⏹</button>
+      <button id="s4" onclick="restart()">🔁</button>
+    </div>
+  </div>
+
+  <script>
+    const data = document.getElementById("sum");
+    const s11 = document.getElementById("s1");
+    const s22 = document.getElementById("s2");
+    const s33 = document.getElementById("s3");
+    const s44 = document.getElementById("s4");
+
+    let a;
+    let seconds = 0;
+
+    function start() {
+      clearInterval(a);
+      a = setInterval(() => {
+        seconds++;
+        let hrs = Math.floor(seconds / 3600);
+        let mins = Math.floor((seconds % 3600) / 60);
+        let secs = seconds % 60;
+        data.innerHTML = `${hrs.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+      }, 1000);
+    }
+
+    function pause() {
+      clearInterval(a);
+    }
+
+    function reset() {
+      clearInterval(a);
+      seconds = 0;
+      data.innerHTML = "00:00:00";
+    }
+
+    function restart() {
+      clearInterval(a);
+      seconds = 0;
+      data.innerHTML = "00:00:00";
+      start();
+    }
+  </script>
+</body>
+</html>
